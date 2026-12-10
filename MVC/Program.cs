@@ -1,3 +1,5 @@
+using MVC.CustomMiddlewares;
+
 namespace MVC
 {
     public class Program
@@ -11,6 +13,20 @@ namespace MVC
 
             var app = builder.Build();
 
+
+            app.UseMiddleware<ReqTimingMiddleware>();
+
+            //app.Use(
+
+            //    async (context,next) => {
+            //        Console.WriteLine("Hello");
+            //    await next.Invoke();
+            //        Console.WriteLine("Bye bye");
+            //    }
+            //    );
+
+
+
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
@@ -21,7 +37,6 @@ namespace MVC
 
             app.UseHttpsRedirection();
             app.UseRouting();
-
             app.UseAuthorization();
 
             app.MapStaticAssets();
