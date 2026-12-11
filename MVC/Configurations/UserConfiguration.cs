@@ -33,9 +33,6 @@ namespace MVC.Configurations
 
         }
 
-        internal void Configure(EntityTypeBuilder<Member> builder)
-        {
-            throw new NotImplementedException();
-        }
+       
     }
 }

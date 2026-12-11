@@ -14,8 +14,6 @@ namespace MVC.Configurations
             base.Configure(builder);
             builder.ToTable("Members");
 
-            
-
             builder.Property(b => b.CreatedAt)
                 .HasColumnName("JoinDate")
                 .HasDefaultValueSql("GetDate()");

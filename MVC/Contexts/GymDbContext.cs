@@ -14,17 +14,19 @@ namespace MVC.Contexts
     {
         override protected void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("Server=.;Database=BankManagementSystem;Trusted_Connection=true;TrustServerCertificate=true;");
+            optionsBuilder.UseSqlServer("Server=.;Database=GymManagementSystem;Trusted_Connection=true;TrustServerCertificate=true;");
         }
         override protected void OnModelCreating(ModelBuilder modelBuilder)
         {
-            base.OnModelCreating(modelBuilder);
+            //modelBuilder.ApplyConfigurationsFromAssembly(typeof(GymDbContext).Assembly);
+
+
             modelBuilder.ApplyConfiguration(new MemberConfiguration());
             modelBuilder.ApplyConfiguration(new UserConfiguration<User>());
-            modelBuilder.ApplyConfiguration(new AccountConfiguration());
-            modelBuilder.ApplyConfiguration(new TransactionConfiguration());
-            modelBuilder.ApplyConfiguration(new CustomerConfiguration());
-            modelBuilder.ApplyConfiguration(new CustomerAccountConfiguration());
+            modelBuilder.ApplyConfiguration(new MembershipConfiguration());
+            modelBuilder.ApplyConfiguration(new PlanConfiguration());
+            modelBuilder.ApplyConfiguration(new TrainerConfiguration());
+            modelBuilder.ApplyConfiguration(new SessionConfiguration());
         }
         public DbSet<Member> Members { get; set; }
         public DbSet<Plan> Plans { get; set; }
