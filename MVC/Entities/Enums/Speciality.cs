@@ -1,0 +1,11 @@
+﻿namespace MVC.Entities.Enums
+{
+   // [Flags]
+    public enum Speciality
+    {
+        GeneralFitness=1,
+        Yoga=2,
+        Boxing=3,
+        CrossFit=4
+    }
+}

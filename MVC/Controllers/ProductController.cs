@@ -3,8 +3,10 @@ using MVC.Models;
 
 namespace MVC.Controllers
 {
+   // [Route("test")]
     public class ProductController : Controller
     {
+        [HttpGet("index")]
         public ContentResult Index()
         {
             return Content("<h5>Hello, World!</h5>", "text/html");
@@ -21,6 +23,7 @@ namespace MVC.Controllers
             return Json(prod);
         }
 
+        [HttpGet("getProduct/{id:int}")]
         public IActionResult GetProductById(int id)
         {
             if (id <= 0)
@@ -43,6 +46,12 @@ namespace MVC.Controllers
             {
                 return NotFound();
             }
+        }
+
+        public IActionResult Search(Search search)
+        {
+            return Json(new {Code = search.Code, Name = search.Name, Price = search.Price });
+
         }
 
         public IActionResult Redirect()

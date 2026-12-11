@@ -14,7 +14,7 @@ namespace MVC
             var app = builder.Build();
 
 
-            app.UseMiddleware<ReqTimingMiddleware>();
+           // app.UseMiddleware<ReqTimingMiddleware>();
 
             //app.Use(
 
